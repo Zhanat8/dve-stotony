@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Две стороны — семейные и трудовые споры, Москва (демо)</title>
+<meta name="claude:search" content="Демонстрационный сайт вымышленной юридической практики в Москве: семейные и трудовые дела. Есть калькулятор сроков обращения в суд по трудовым спорам и 3D-весы, кольца, молоток и колонны.">
+<meta name="description" content="Демонстрационный сайт вымышленной юридической практики: семейное и трудовое право в Москве.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"><i></i></div>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="#start">Две стороны <small>демо</small></a>
+    <nav aria-label="Разделы">
+      <a href="#family">Семья</a><a href="#work">Труд</a><a href="#dates">Сроки</a><a href="#steps">Как идём</a>
+    </nav>
+    <a class="btn btn--small" href="#contact">Консультация</a>
+  </div>
+</header>
+
+<main>
+<section class="hero dark" id="start">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="lead-in">Юридическая практика в Москве</p>
+      <h1><span class="line"><span>У каждого</span></span><span class="line"><span>спора две</span></span><span class="line"><span>стороны.</span></span></h1>
+      <p class="hero__sub">Мы берём вашу. Семейные и трудовые дела: от первого разбора документов до исполнения решения.</p>
+      <div class="actions">
+        <a class="btn" href="#contact">Записаться на разбор</a>
+        <a class="btn btn--ghost" href="#dates">Проверить срок</a>
+      </div>
+    </div>
+    <div class="slot slot--hero" data-model="scales"></div>
+  </div>
+</section>
+
+<div class="band" aria-hidden="true"><div class="band__row" data-dir="-1">развод · алименты · дети · имущество · брачный договор · развод · алименты · дети · имущество</div></div>
+
+<section class="practice paper" id="family">
+  <div class="wrap split">
+    <div class="split__visual"><div class="slot" data-model="rings"></div></div>
+    <div>
+      <h2>Семейные дела</h2>
+      <p class="intro">Когда общая жизнь делится на части, важно не потерять свою.</p>
+      <ul class="cases">
+        <li><h3>Развод</h3><p>Через ЗАГС — если оба согласны и нет общих несовершеннолетних детей. Если есть дети или согласия нет, дело идёт в суд.</p></li>
+        <li><h3>Алименты</h3><p>На одного ребёнка обычно взыскивают четверть дохода, на двоих — треть, на троих и более — половину. Суд может изменить долю.</p></li>
+        <li><h3>Раздел имущества</h3><p>Квартира, ипотека, счета и долги. Для требований бывших супругов о разделе действует трёхлетний срок давности.</p></li>
+        <li><h3>Дети</h3><p>С кем живёт ребёнок и как видится второй родитель: соглашение или спор в суде.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="practice wine" id="work">
+  <div class="wrap split split--rev">
+    <div class="split__visual"><div class="slot" data-model="gavel"></div></div>
+    <div>
+      <h2>Трудовые споры</h2>
+      <p class="intro">Приказ подписан, но это ещё не конец разговора.</p>
+      <ul class="cases">
+        <li><h3>Незаконное увольнение</h3><p>Восстановление на работе, изменение формулировки, оплата вынужденного прогула.</p></li>
+        <li><h3>Долги по зарплате</h3><p>Зарплата, отпускные, расчёт при увольнении и проценты за задержку.</p></li>
+        <li><h3>Дисциплинарные взыскания</h3><p>Замечания, выговоры и лишение премии: проверяем порядок и основания.</p></li>
+        <li><h3>Давление «по собственному»</h3><p>Разбираем переписку и документы, подсказываем, что фиксировать уже сейчас.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="dates paper" id="dates">
+  <div class="wrap">
+    <h2>Сколько времени у вас есть</h2>
+    <p class="intro">По трудовым спорам сроки короткие. Выберите ситуацию и дату.</p>
+    <div class="calc">
+      <form id="calc">
+        <fieldset>
+          <legend>Что произошло</legend>
+          <label><input type="radio" name="kind" value="1" checked><span>Увольнение<em>дата получения приказа или трудовой книжки</em></span></label>
+          <label><input type="radio" name="kind" value="3"><span>Другое нарушение<em>когда вы узнали о нём</em></span></label>
+          <label><input type="radio" name="kind" value="12"><span>Не выплатили деньги<em>день, когда должны были заплатить</em></span></label>
+        </fieldset>
+        <label class="date">Дата <input type="date" id="when" required></label>
+      </form>
+      <output class="result" for="calc" aria-live="polite">
+        <span id="resLabel">Подать в суд не позднее</span>
+        <strong id="resDate">—</strong>
+        <span id="resLeft">Укажите дату</span>
+      </output>
+      <div class="slot slot--docs" data-model="docs"></div>
+    </div>
+    <p class="note">Ориентир по статье 392 ТК РФ, а не юридическая консультация. Переносы из-за выходных и праздников не учтены. Если срок пропущен по уважительной причине, суд может его восстановить.</p>
+  </div>
+</section>
+
+<section class="steps dark" id="steps">
+  <div class="steps__pin">
+    <div class="wrap"><h2>Как идём по делу</h2></div>
+    <div class="steps__view">
+      <ol class="steps__track">
+        <li><b>1</b><h3>Разбор</h3><p>Вы рассказываете ситуацию и показываете документы. Определяем сроки и чего реально добиваться.</p></li>
+        <li><b>2</b><h3>Позиция</h3><p>Письменный план: требования, доказательства, риски и расходы.</p></li>
+        <li><b>3</b><h3>Переговоры</h3><p>Пробуем договориться, если это не вредит срокам и вашим интересам.</p></li>
+        <li><b>4</b><h3>Суд</h3><p>Готовим иск и ходатайства, участвуем в заседаниях.</p></li>
+        <li><b>5</b><h3>Исполнение</h3><p>Решение должно сработать: исполнительный лист, приставы, контроль выплат.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="faq paper">
+  <div class="wrap split">
+    <div class="split__visual"><div class="slot" data-model="columns"></div></div>
+    <div>
+      <h2>Частые вопросы</h2>
+      <details><summary>Что взять на первую встречу?</summary><p>Паспорт и всё по делу: свидетельства, трудовой договор, приказы, расчётные листки, переписку. Оригиналы никому не отдавайте без описи.</p></details>
+      <details><summary>Можно развестись без суда, если есть дети?</summary><p>Если дети общие и несовершеннолетние, как правило, нет. Есть исключения, например если второй супруг признан безвестно отсутствующим или недееспособным.</p></details>
+      <details><summary>Меня просят написать заявление сегодня. Что делать?</summary><p>Не подписывайте то, с чем не согласны. Возьмите копии документов и запишите, кто и что говорил.</p></details>
+      <details><summary>Вы гарантируете результат?</summary><p>Нет. Исход решает суд. Мы честно говорим о слабых местах до того, как вы потратите деньги.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact dark" id="contact">
+  <div class="wrap split split--rev">
+    <div class="split__visual"><div class="slot" data-model="balance"></div></div>
+    <div>
+      <h2>Расскажите свою сторону</h2>
+      <form id="lead" novalidate>
+        <label>Как к вам обращаться<input type="text" name="name" autocomplete="off"></label>
+        <label>Тема<select name="topic"><option>Семейное дело</option><option>Трудовой спор</option></select></label>
+        <label>Коротко о ситуации<textarea name="text" rows="4"></textarea></label>
+        <button class="btn" type="submit">Отправить</button>
+        <p id="leadMsg" role="status"></p>
+      </form>
+      <p class="note">Контакты пока не указаны. Это демонстрационный сайт: форма никуда не отправляет и ничего не сохраняет.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="dark">
+  <div class="wrap">
+    <p>«Две стороны» — вымышленная практика для демонстрации дизайна. Москва.</p>
+  </div>
+</footer>
+
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
